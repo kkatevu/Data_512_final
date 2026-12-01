@@ -59,10 +59,6 @@ The repository is organized to include:
 
 This project combines two primary datasets to examine the relationship between household energy affordability and residential solar adoption.
 
-## Data Download
-
-Use the links below to download the data needed for analysis. 
-
 ### Dataset 1: Low-Income Energy Affordability Data (LEAD) Tool, 2022 Update
 
 - **Source:** U.S. Department of Energy (DOE)
@@ -81,6 +77,27 @@ LEAD is used to calculate county-level household energy burden and aggregate hou
 - **Terms of Use:** https://www.californiadgstats.ca.gov/terms_of_use/
 
 DGStats is used to calculate cumulative residential photovoltaic installation counts by county. The installation counts are normalized by household population to calculate solar installations per 1,000 households.
+
+## Data Download - Do before running data_cleaning.ipynb 
+
+Use the links below to download the data needed for analysis. Add the data into a folder called raw_data in your cloned repository. The folder should include:
+
+Folder 1: "Interconnected_data"
+raw_data/Interconnected_data/PGE_Interconnected_Project_Sites_Historical-Jan2020.csv
+raw_data/Interconnected_data/PGE_Interconnected_Project_Sites_Jan2020-Sep2026.csv
+raw_data/Interconnected_data/SCE_Interconnected_Project_Sites_Historical-Jan2020.csv
+raw_data/Interconnected_data/SCE_Interconnected_Project_Sites_Jan2020-Sep2026.csv
+raw_data/Interconnected_data/SDGE_Interconnected_Project_Sites_Historical-Sep2026.csv
+
+Folder 2: "LEAD_data"
+raw_data/LEAD_data/CA AMI Census Tracts 2022.csv
+raw_data/LEAD_data/CA AMI Counties 2022.csv
+raw_data/LEAD_data/CA FPL Census Tracts 2022.csv
+raw_data/LEAD_data/CA FPL Counties 2022.csv
+raw_data/LEAD_data/CA LLSI Census Tracts 2022.csv
+raw_data/LEAD_data/CA LLSI Counties 2022.csv
+raw_data/LEAD_data/CA SMI Census Tracts 2022.csv
+raw_data/LEAD_data/CA SMI Counties 2022.csv
 
 **Data limitation:** DGStats does not necessarily capture every residential solar installation in California. In particular, installations associated with municipal utilities and other providers may be missing. Counties with zero or unusually low installation counts should therefore not automatically be interpreted as having no residential solar adoption.
 
