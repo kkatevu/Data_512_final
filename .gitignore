@@ -1,2 +1,8 @@
 raw_data/
-clean_data/
+clean_data/cleaning_log.csv
+clean_data/dgstats_county_counts.csv
+clean_data/dgstats_residential_pv_sites.csv
+clean_data/lead_county_energy_burden.csv
+clean_data/q2_housing_results.csv
+clean_data/robustness_results.csv
+clean_data/unmatched_counties.csv
