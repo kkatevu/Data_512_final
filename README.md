@@ -1,22 +1,123 @@
-# Energy Burden and Rooftop Solar in California Analysis
+# Energy Burden and Rooftop Solar Across California Counties
+
 Katelyn Vu 
-University of Washington, Seattle (MSDS)
+UW MSDS Class of 2027
 
-# Motivation
+## Abstract
 
-Growing up in California gave me a personal interest in how the state’s clean energy transition reaches different communities. California leads the country in rooftop solar, yet panels are easiest to install for people who own their homes. Renters and apartment residents often cannot make that choice, and they may spend a large share of their income on energy. I wanted to see whether solar adoption and energy burden line up geographically, and what that might mean for programs aimed at lower-income households and renters.
+This project examines the relationship between household energy burden and residential solar adoption across California's 58 counties. Using data from the U.S. Department of Energy's Low-Income Energy Affordability Data (LEAD) Tool and California Distributed Generation Statistics (DGStats), I investigate whether counties with higher energy burdens have fewer residential solar installations and how housing characteristics, particularly renter share and detached-home share, relate to energy burden and solar adoption.
 
-This project is my final project for DATA 512. It puts existing public data on solar installations and energy burden side by side, with attention to the limits of what that data can show.
+The analysis combines household energy estimates, housing characteristics, and residential solar installation records at the county level. Solar adoption is measured as the number of residential solar installations per 1,000 households to account for differences in county population size.
 
+The findings show no statistically significant monotonic relationship between county-level energy burden and solar adoption. However, counties in the middle energy-burden group have the highest median solar density. Housing characteristics show stronger associations with energy burden: counties with higher renter shares tend to have lower energy burdens, while counties with larger shares of detached homes tend to have higher energy burdens. Neither housing measure has a statistically significant relationship with overall solar density.
 
-# Abstract
-California leads the nation in rooftop solar, but panels are easiest to install for homeowners. Renters and apartment residents often cannot install them, and many spend a large share of their income on energy. This project examines whether rooftop solar adoption in California tracks energy burden, the share of household income spent on energy bills, which the U.S. Department of Energy treats as high at 6% or more. About 52% of low-income households nationally are renters, so the question matters most for the people least able to adopt solar. The analysis compares solar installations with energy burden across California and looks at how housing type and renter share relate to both, to show where solar is and is not reaching. Existing tools such as DOE’s LEAD Tool already map energy burden, and the California Public Utilities Commission already reports on solar by income and ownership, so this project does not repeat those analyses. Instead, it places the two sides together in one simple comparison and states plainly what the data cannot show. The findings are intended for California energy program staff and community organizations deciding where to focus outreach to lower-income households and renters.
+These findings suggest that energy burden alone does not explain the distribution of residential solar adoption across California. Housing composition, income, homeownership, and utility data coverage may also contribute to differences in solar adoption.
 
-# Data Used in Analysis
+## Research Questions
 
+This project addresses two main research questions:
 
-# Related Work
-A 2024 Lawrence Berkeley National Laboratory study of about 500,000 U.S. solar adopters found that rooftop solar reduced energy burden for 76% of households once off-bill costs such as loan and lease payments were counted. Gains were largest for low-to-moderate income adopters, and solar increased the median energy burden in the South, partly because electricity prices there are low. The authors note that solar alone may not fully solve affordability problems for some households (Berkeley Lab summary).
-A separate body of work asks who actually gets solar. Sunter, Castellanos and Kammen (2019) combined Google’s Project Sunroof data on more than 60 million rooftops with American Community Survey demographics. They found that after correcting for home ownership, Black- and Hispanic-majority census tracts had installed 61% and 45% less rooftop PV than no-majority tracts, while white-majority tracts installed 37% more. This held even when they controlled for median household income. However, a 2023 replication attempt by Dokshin and Thiede reported problems with the original procedures and results, and found racial and ethnic disparities that differ substantially from those originally reported. That makes the size of these gaps contested, though the question of uneven deployment remains active (Sunter et al., 2019; Dokshin & Thiede, 2023).
-The Berkeley Lab study looks only at households that already adopted solar, so it can’t show where solar is missing. The deployment studies focus on race and ethnicity and on income and ownership, not directly on energy burden. My study connects the two by asking whether the areas with the highest energy burdens have the fewest solar installations, or whether solar is spreading evenly. Prior work shows solar helps most where burdens are high, which makes the geographic match between need and adoption worth testing. Prior work also showed that deployment is uneven, so I compare county-level energy burden against installations per household, and I account for income and ownership because earlier studies found these matters.
+1. **Do counties with the highest energy burden have the fewest solar installations?**
+   - Examine the relationship between county-level household energy burden and residential solar installations per 1,000 households.
+   - Compare solar adoption across low-, medium-, and high-energy-burden counties.
+   - Evaluate whether solar installations are distributed proportionally to the number of households across burden groups.
+
+2. **How do renter share and housing type relate to energy burden and solar adoption?**
+   - Examine the relationship between renter-occupied household share and energy burden.
+   - Investigate whether the share of detached homes is associated with energy burden.
+   - Explore whether housing composition is related to residential solar adoption.
+
+## Reproducibility
+
+This project was developed using Python and Jupyter Notebook. The analysis is documented in a reproducible notebook that includes data ingestion, cleaning, transformation, aggregation, statistical analysis, and visualization.
+
+To reproduce the analysis, clone this repository:
+
+```bash
+git clone https://github.com/kkatevu/Data_512_final.git
+cd https://github.com/kkatevu/Data_512_final.git
+```
+
+Install the required dependencies:
+
+```bash
+pip install pandas numpy matplotlib seaborn scipy geopandas jupyter
+```
+
+Open the main analysis notebook and run the cells in order. The notebook contains Markdown explanations alongside the code to document the analytical process, data transformations, and findings.
+
+### Repository Contents
+
+The repository is organized to include:
+
+- **Main analysis notebook:** Contains the research questions, methodology, statistical analysis, visualizations, findings, and discussion.
+- **Data cleaning notebook:** Documents the ingestion, cleaning, filtering, and aggregation of the original datasets.
+- **Figures:** Contains exported figures and maps generated throughout the project.
+- **README:** Provides project background, data sources, setup instructions, and reproducibility information.
+
+## Data Sources and Licensing
+
+This project combines two primary datasets to examine the relationship between household energy affordability and residential solar adoption.
+
+## Data Download
+
+Use the links below to download the data needed for analysis. 
+
+### Dataset 1: Low-Income Energy Affordability Data (LEAD) Tool, 2022 Update
+
+- **Source:** U.S. Department of Energy (DOE)
+- **Link:** https://data.openei.org/submissions/6219
+- **Description:** Provides modeled estimates of household energy characteristics, including income, energy expenditures, fuel type, housing type, and geography. Each row represents a modeled group of households rather than an individual household.
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+LEAD is used to calculate county-level household energy burden and aggregate housing characteristics. Energy burden represents the percentage of household income spent on household energy costs.
+
+### Dataset 2: California Distributed Generation Statistics (DGStats)
+
+- **Source:** California Distributed Generation Statistics
+- **Link:** https://www.californiadgstats.ca.gov/downloads/
+- **Description:** Provides records of distributed generation projects interconnected under participating investor-owned utilities' tariffs, including net energy metering systems.
+- **Coverage:** This project uses current and historical records from Pacific Gas and Electric (PG&E), Southern California Edison (SCE), and San Diego Gas & Electric (SDG&E).
+- **Terms of Use:** https://www.californiadgstats.ca.gov/terms_of_use/
+
+DGStats is used to calculate cumulative residential photovoltaic installation counts by county. The installation counts are normalized by household population to calculate solar installations per 1,000 households.
+
+**Data limitation:** DGStats does not necessarily capture every residential solar installation in California. In particular, installations associated with municipal utilities and other providers may be missing. Counties with zero or unusually low installation counts should therefore not automatically be interpreted as having no residential solar adoption.
+
+## Methodology
+
+The analysis follows several main steps:
+
+1. **Data ingestion:** Load the LEAD household estimates and current and historical DGStats installation records.
+2. **Data cleaning:** Filter DGStats records to residential photovoltaic installations and standardize county names and identifiers. Clean LEAD records and calculate household-weighted energy burden measures.
+3. **County aggregation:** Aggregate household estimates and solar installation counts to the county level, then combine the datasets using county identifiers.
+4. **Feature engineering:** Calculate solar installations per 1,000 households and summarize housing characteristics, including renter share and detached-home share.
+5. **Statistical analysis:** Use Spearman rank correlations to examine associations between energy burden, housing characteristics, and solar adoption. Use Kruskal-Wallis tests to compare solar density distributions across energy-burden groups.
+6. **Visualization:** Create county-level visualizations and distribution comparisons to communicate patterns in energy burden, housing characteristics, and solar adoption.
+
+## Limitations
+
+Several limitations should be considered when interpreting the findings:
+
+- **Geographic aggregation:** The analysis is conducted at the county level. County-level associations do not necessarily represent relationships among individual households.
+- **Modeled household estimates:** LEAD provides estimates for groups of households rather than individual household observations.
+- **Solar data coverage:** DGStats primarily represents participating investor-owned utilities and may not include all residential solar installations across California.
+- **Temporal alignment:** LEAD household estimates represent 2022, while DGStats contains installation records spanning multiple years. The primary solar adoption measure uses cumulative installations through 2022.
+- **Income and energy burden:** Energy burden is calculated relative to household income, so income is mechanically related to the measure and should be considered when interpreting results.
+
+## Relevant Links
+
+- [U.S. Department of Energy — LEAD Tool](https://www.energy.gov/cmei/scep/low-income-energy-affordability-data-lead-tool)
+- [LEAD Dataset — OpenEI](https://data.openei.org/submissions/6219)
+- [California DGStats Downloads](https://www.californiadgstats.ca.gov/downloads/)
+- [DGStats Terms of Use](https://www.californiadgstats.ca.gov/terms_of_use/)
+- [Python Documentation](https://docs.python.org/3/)
+- [Pandas Documentation](https://pandas.pydata.org/docs/)
+- [SciPy Documentation](https://docs.scipy.org/doc/scipy/)
+- [Matplotlib Documentation](https://matplotlib.org/stable/)
+
+## Acknowledgments
+
+This project was completed as part of the final project for the Master of Science in Data Science program at the University of Washington, Seattle.
+
 
