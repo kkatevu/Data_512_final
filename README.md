@@ -124,6 +124,19 @@ Several limitations should be considered when interpreting the findings:
 - **Temporal alignment:** LEAD household estimates represent 2022, while DGStats contains installation records spanning multiple years. The primary solar adoption measure uses cumulative installations through 2022.
 - **Income and energy burden:** Energy burden is calculated relative to household income, so income is mechanically related to the measure and should be considered when interpreting results.
 
+## Ethical considerations:
+LEAD values are modeled, and rounded to whole percentages because ACS is based on a
+small sample. I will not make claims about individual households. In addition, LEAD cannot
+extrapolate energy burden by race or demographics, so I will not make race-based claims. Also,
+DGStats covers only the three large investor-owned utilities (PG&E, SCE, and SDG&E), so
+areas served by municipal utilities may be missing. I will not treat missing areas as having no
+solar.
+
+## Unknowns and Dependencies:
+LEAD is by census tract and DGStats is by ZIP code. To keep this simple, I
+compare at the county level, which depends on a county field in both datasets or a crosswalk file.
+This is my biggest risk. 
+
 ## Relevant Links
 
 - [U.S. Department of Energy — LEAD Tool](https://www.energy.gov/cmei/scep/low-income-energy-affordability-data-lead-tool)
